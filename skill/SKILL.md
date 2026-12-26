@@ -42,7 +42,14 @@ node "C:\Users\dzp\.dsh\skills\csdn-publish\scripts\api-publish.mjs"
 
 ## B 封面 + 落库
 
-先有图（`scripts/make-cover.py` 可按标题/要点生成一张 1200×675 的代码风封面，也可用现成 PNG）：
+先有图。**首选 `dsh-html-to-image` 插件**（`render_html_image`）渲染 `scripts/cover.html`：
+
+```
+render_html_image({ html: <cover.html 内容>, width: 1200, height: 675, scale: 2, path: "E:/path/cover.png" })
+```
+
+改标题/要点直接改 `cover.html` 里的文字；它输出 2400×1350（scale=2），比 Pillow 版排版更稳。
+备选：`scripts/make-cover.py`（Pillow，无插件时用）。
 
 ```powershell
 # 写任务文件（ego 的 nodejs 不继承 shell 环境变量，只能读文件）

@@ -10,7 +10,8 @@ skill/                 DSH 技能（放到 ~/.dsh/skills/csdn-publish/ 即生效
 └─ scripts/
    ├─ api-publish.mjs  阶段 A：建草稿 → 写 HTML 正文 → 发布（两段式）
    ├─ cover-publish.mjs 阶段 B：ego-browser 上传封面并落库（半自动）
-   └─ make-cover.py     代码生成 1200×675 封面图（Pillow）
+   ├─ cover.html       封面模板（用 dsh-html-to-image 的 render_html_image 渲染，2400×1350）
+   └─ make-cover.py     无插件时的 Pillow 备用版
 mcp/                   独立 stdio MCP Server（零依赖，Node >= 18）
 ├─ index.mjs
 └─ package.json
@@ -70,6 +71,7 @@ ego-browser nodejs -e "await import('file:///C:/Users/<you>/.dsh/skills/csdn-pub
 | 正文发布 / 更新 | ✅ 两段式，返回文章 id + url |
 | 自动建专栏并收录 | ✅ |
 | 封面生成 | ✅ |
+| 封面生成（`cover.html` + render_html_image） | ✅ 推荐 |
 | 封面上传拿到 CDN 地址 | ✅ |
 | 封面落库到文章 | ⚠️ 未跑通，目前需在编辑器里手动「添加封面 → 从本地上传」 |
 
