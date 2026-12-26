@@ -1,0 +1,4 @@
+# credentials / local cache
+csdn-cookie.txt
+*.log
+node_modules/
