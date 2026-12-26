@@ -90,7 +90,8 @@ function mdToHtml(md) {
       list = null;
     }
   };
-  for (const raw of lines) {
+  for (let li = 0; li < lines.length; li++) {
+    const raw = lines[li];
     const line = raw.replace(/\s+$/g, '');
     const fence = line.match(/^```(\w*)/);
     if (fence) {
@@ -108,6 +109,40 @@ function mdToHtml(md) {
     }
     if (inCode) {
       buf.push(raw);
+      continue;
+    }
+    // 表格：连续的 | 行，第二行为 --- 分隔行
+    if (/^\s*\|/.test(line)) {
+      closeList();
+      const rows = [];
+      let j = li;
+      while (j < lines.length && /^\s*\|/.test(lines[j])) {
+        rows.push(lines[j].trim());
+        j++;
+      }
+      const cells = rows.map((r) =>
+        r.replace(/^\|/, '').replace(/\|$/, '').split('|').map((c) => c.trim())
+      );
+      const isSep = (arr) => !!arr && arr.length > 0 && arr.every((c) => /^:?-{1,}:?$/.test(c));
+      const head = cells[0] || [];
+      const sep = isSep(cells[1]) ? cells[1] : null;
+      const body = sep ? cells.slice(2) : cells.slice(1);
+      const alignAttr = (idx) => {
+        if (!sep) return '';
+        const c = sep[idx] || '';
+        if (/^:-+:$/.test(c)) return ' style="text-align:center"';
+        if (/^:-+$/.test(c)) return ' style="text-align:left"';
+        if (/^-+:$/.test(c)) return ' style="text-align:right"';
+        return '';
+      };
+      res.push(
+        '<table><thead><tr>' +
+          head.map((c, k) => `<th${alignAttr(k)}>${inline(c)}</th>`).join('') +
+          '</tr></thead><tbody>' +
+          body.map((r) => '<tr>' + r.map((c, k) => `<td${alignAttr(k)}>${inline(c)}</td>`).join('') + '</tr>').join('') +
+          '</tbody></table>'
+      );
+      li = j - 1;
       continue;
     }
     if (!line.trim()) {

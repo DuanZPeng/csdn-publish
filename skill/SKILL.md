@@ -35,6 +35,7 @@ node "C:\Users\dzp\.dsh\skills\csdn-publish\scripts\api-publish.mjs"
 
 **坑（已经踩过）**
 
+- **表格**：转换器支持 GitHub 风格表格（`| 表头 | … |` + `| --- |` 分隔行），会生成 `<table>`；不支持的话整块会被当成普通段落，线上就变成一堆竖线。
 - `status=1` + 空 `id` 是**空操作**：接口回 `{"code":200,"data":"成功"}`，但库里什么都没写。必须先 `status=0` 建草稿拿到 `id`，再带 `id` 发 `status=1`。脚本已内置两段式。
 - `content` 必须是**渲染后的 HTML**，`markdowncontent` 才是 Markdown 原文。只塞 Markdown 到 `content`，页面会把 `##`、`**` 原样显示。
 - `description` 不要超过 256 字；`tags` 用逗号字符串；`type=original`。
